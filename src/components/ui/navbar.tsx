@@ -1,46 +1,27 @@
 'use client';
 
-import React, { useEffect, useState, ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { LucideIcon } from 'lucide-react';
+import { Briefcase, HomeIcon, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { usePathname } from 'next/navigation';
 
-interface NavItem {
-  name: string;
-  url: string;
-  icon: LucideIcon;
-}
+const navItems = [
+  { name: 'Home', url: '/', icon: HomeIcon },
+  { name: 'About', url: '/about', icon: User },
+  { name: 'Publications', url: '/publications', icon: Briefcase },
+];
 
-interface NavBarProps {
-  items: NavItem[];
-  className?: string;
-  themeToggle?: ReactNode;
-}
-
-export function NavBar({ items, className, themeToggle }: NavBarProps) {
-  const [activeTab, setActiveTab] = useState(items[0].name);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+export function NavBar() {
+  const pathname = usePathname();
+  const activeItem = navItems.find((item) => item.url === pathname);
+  const activeTab = activeItem ? activeItem.name : navItems[0].name;
 
   return (
-    <div
-      className={cn(
-        'fixed bottom-0 sm:top-0 left-1/2 -translate-x-1/2 z-50 mb-6 sm:pt-6',
-        className
-      )}
-    >
+    <div className="fixed top-5 sm:top-0 left-1/2 -translate-x-1/2 z-50 mb-6 sm:pt-6">
       <div className="flex items-center gap-3 bg-background/5 border border-border backdrop-blur-lg py-1 px-1 rounded-full shadow-lg">
-        {items.map((item) => {
+        {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.name;
 
@@ -48,7 +29,6 @@ export function NavBar({ items, className, themeToggle }: NavBarProps) {
             <Link
               key={item.name}
               href={item.url}
-              onClick={() => setActiveTab(item.name)}
               className={cn(
                 'relative cursor-pointer text-sm font-semibold px-6 py-2 rounded-full transition-colors',
                 'text-foreground/80 hover:text-primary',
@@ -80,9 +60,10 @@ export function NavBar({ items, className, themeToggle }: NavBarProps) {
             </Link>
           );
         })}
-        {themeToggle && (
-          <div className="ml-2 pl-2 border-l border-border">{themeToggle}</div>
-        )}
+
+        <div className="ml-2 pl-2 border-l border-border">
+          <ThemeToggle />
+        </div>
       </div>
     </div>
   );
