@@ -13,3 +13,11 @@ export { Badge } from './badge';
 export { Separator } from './separator';
 export { Footer } from './footer';
 export { Avatar, AvatarImage, AvatarFallback } from './avatar';
+export {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from './dialog';

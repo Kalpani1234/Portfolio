@@ -1,6 +1,19 @@
 'use client';
 
-import { Card, CardContent, Footer } from '@/components/ui';
+import { useState } from 'react';
+import {
+  Card,
+  CardContent,
+  Footer,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Button,
+  Badge,
+} from '@/components/ui';
 import {
   BookOpen,
   FileText,
@@ -9,7 +22,295 @@ import {
   Calendar,
   Building,
   MapPin,
+  ExternalLink,
+  Quote,
+  Tag,
+  Globe,
 } from 'lucide-react';
+import Link from 'next/link';
+
+// Type definitions for OpenAlex API response
+interface OpenAlexData {
+  title?: string;
+  publication_date?: string;
+  publication_year?: number;
+  cited_by_count?: number;
+  doi?: string;
+  abstract_inverted_index?: Record<string, number[]>;
+  authorships?: Array<{
+    author: {
+      display_name: string;
+      orcid?: string;
+    };
+    institutions: Array<{
+      display_name: string;
+      country_code?: string;
+    }>;
+  }>;
+  primary_location?: {
+    source?: {
+      display_name: string;
+    };
+    landing_page_url?: string;
+  };
+  topics?: Array<{
+    display_name: string;
+    score: number;
+  }>;
+  keywords?: Array<{
+    display_name: string;
+    score: number;
+  }>;
+  biblio?: {
+    volume?: string;
+    issue?: string;
+    first_page?: string;
+    last_page?: string;
+  };
+}
+
+// Function to reconstruct abstract from inverted index
+function reconstructAbstract(invertedIndex: Record<string, number[]>): string {
+  const words: [string, number][] = [];
+  for (const [word, positions] of Object.entries(invertedIndex)) {
+    for (const pos of positions) {
+      words.push([word, pos]);
+    }
+  }
+  words.sort((a, b) => a[1] - b[1]);
+  return words.map(([word]) => word).join(' ');
+}
+
+// Publication Dialog Component
+function PublicationDialog({
+  doi,
+  title,
+  abstract,
+  authors,
+  journal,
+  conference,
+  publisher,
+  date,
+  children,
+}: {
+  doi: string;
+  title: string;
+  abstract?: string;
+  authors?: string[];
+  journal?: string;
+  conference?: string;
+  publisher?: string;
+  date?: string;
+  children: React.ReactNode;
+}) {
+  const [data, setData] = useState<OpenAlexData | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const fetchPublicationData = async () => {
+    if (data) return; // Already loaded
+
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await fetch(`https://api.openalex.org/works/doi:${doi}`);
+      if (!response.ok) throw new Error('Failed to fetch publication data');
+      const jsonData = await response.json();
+      setData(jsonData);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const openAlexAbstract = data?.abstract_inverted_index
+    ? reconstructAbstract(data.abstract_inverted_index)
+    : null;
+
+  // Use provided abstract, fallback to OpenAlex abstract
+  const displayAbstract = abstract || openAlexAbstract;
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild onClick={fetchPublicationData}>
+        {children}
+      </DialogTrigger>
+      <DialogContent className="max-w-[40vw]! w-full max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="text-2xl font-bold pr-8">{title}</DialogTitle>
+          <DialogDescription className="sr-only">
+            Detailed information about the publication
+          </DialogDescription>
+        </DialogHeader>
+
+        {loading && (
+          <div className="flex justify-center items-center py-8">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+          </div>
+        )}
+
+        {error && (
+          <div className="text-destructive text-sm p-4 bg-destructive/10 rounded-md">
+            {error}
+          </div>
+        )}
+
+        <div className="space-y-6">
+          {/* Authors */}
+          {authors && authors.length > 0 && (
+            <div>
+              <h3 className="text-lg font-semibold flex items-center gap-2 mb-3">
+                <Users className="w-5 h-5" />
+                Authors
+              </h3>
+              <p className="text-sm text-muted-foreground pl-4">
+                {authors.join(', ')}
+              </p>
+            </div>
+          )}
+
+          {/* Publication Details */}
+          <div>
+            <h3 className="text-lg font-semibold flex items-center gap-2 mb-3">
+              <BookOpen className="w-5 h-5" />
+              Publication Details
+            </h3>
+            <div className="space-y-2 pl-4">
+              {(journal || conference) && (
+                <div className="flex items-start gap-2">
+                  <span className="text-sm font-medium min-w-25">
+                    {journal ? 'Journal:' : 'Conference:'}
+                  </span>
+                  <span className="text-sm text-muted-foreground">
+                    {journal || conference}
+                  </span>
+                </div>
+              )}
+              {publisher && (
+                <div className="flex items-start gap-2">
+                  <span className="text-sm font-medium min-w-25">
+                    Publisher:
+                  </span>
+                  <span className="text-sm text-muted-foreground">
+                    {publisher}
+                  </span>
+                </div>
+              )}
+              {(date || data?.publication_date) && (
+                <div className="flex items-start gap-2">
+                  <span className="text-sm font-medium min-w-25">
+                    Published Date:
+                  </span>
+                  <span className="text-sm text-muted-foreground">
+                    {date || data?.publication_date}
+                  </span>
+                </div>
+              )}
+              {data?.biblio && (data.biblio.volume || data.biblio.issue) && (
+                <div className="flex items-start gap-2">
+                  <span className="text-sm font-medium min-w-25">
+                    Volume/Issue:
+                  </span>
+                  <span className="text-sm text-muted-foreground">
+                    {[data.biblio.volume, data.biblio.issue]
+                      .filter(Boolean)
+                      .join(', ')}
+                  </span>
+                </div>
+              )}
+              <div className="flex items-start gap-2">
+                <span className="text-sm font-medium min-w-25">DOI:</span>
+                <a
+                  href={`https://doi.org/${doi}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-primary hover:underline flex items-center gap-1"
+                >
+                  {doi}
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+              {data && typeof data.cited_by_count === 'number' && (
+                <div className="flex items-start gap-2">
+                  <span className="text-sm font-medium min-w-25">
+                    Citations:
+                  </span>
+                  <span className="text-sm text-muted-foreground">
+                    {data.cited_by_count}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Abstract */}
+          {displayAbstract && (
+            <div>
+              <h3 className="text-lg font-semibold flex items-center gap-2 mb-3">
+                <Quote className="w-5 h-5" />
+                Abstract
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed text-justify pl-4">
+                {displayAbstract}
+              </p>
+            </div>
+          )}
+
+          {/* Topics */}
+          {data?.topics && data.topics.length > 0 && (
+            <div>
+              <h3 className="text-lg font-semibold flex items-center gap-2 mb-3">
+                <Tag className="w-5 h-5" />
+                Research Topics
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {data.topics.slice(0, 5).map((topic, idx) => (
+                  <Badge key={idx} variant="outline">
+                    {topic.display_name}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Keywords */}
+          {data?.keywords && data.keywords.length > 0 && (
+            <div>
+              <h3 className="text-lg font-semibold flex items-center gap-2 mb-3">
+                <Tag className="w-5 h-5" />
+                Keywords
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {data.keywords.map((keyword, idx) => (
+                  <Badge key={idx} variant="secondary">
+                    {keyword.display_name}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* External Link */}
+          {data?.primary_location?.landing_page_url && (
+            <div className="pt-4 border-t">
+              <a
+                href={data.primary_location.landing_page_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-primary hover:underline"
+              >
+                <Globe className="w-4 h-4" />
+                View on Publisher Website
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 // Dummy data for publications
 const journalPublications = [
@@ -147,23 +448,49 @@ export default function PublicationsPage() {
                       <Building className="w-4 h-4 inline mr-1" />
                       {pub.publisher}
                     </p>
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground mb-3">
                       <span>
                         <Calendar className="w-4 h-4 inline mr-1" />
                         {pub.date}
                       </span>
                     </div>
-                    <p className="text-sm text-primary mt-3 font-medium">
-                      DOI: {pub.doi}
-                    </p>
                     {pub.abstract && (
-                      <div className="mt-4">
-                        <h4 className="text-sm font-medium mb-2">Abstract:</h4>
+                      <div className="mb-4">
                         <p className="text-sm text-muted-foreground leading-relaxed text-justify line-clamp-3">
                           {pub.abstract}
                         </p>
                       </div>
                     )}
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      {pub.doi && (
+                        <>
+                          <PublicationDialog
+                            doi={pub.doi}
+                            title={pub.title}
+                            abstract={pub.abstract}
+                            authors={pub.authors}
+                            journal={pub.journal}
+                            publisher={pub.publisher}
+                            date={pub.date}
+                          >
+                            <Button variant="outline" size="sm">
+                              Additional Details
+                            </Button>
+                          </PublicationDialog>
+                          <Button variant="default" size="sm" asChild>
+                            <Link
+                              href={`https://doi.org/${pub.doi}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1"
+                            >
+                              <ExternalLink className="w-4 h-4" />
+                              Read the Paper
+                            </Link>
+                          </Button>
+                        </>
+                      )}
+                    </div>
                   </CardContent>
                 </Card>
               ))}
@@ -204,23 +531,49 @@ export default function PublicationsPage() {
                       <Building className="w-4 h-4 inline mr-1" />
                       {pub.publisher}
                     </p>
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground mb-3">
                       <span>
                         <Calendar className="w-4 h-4 inline mr-1" />
                         {pub.date}
                       </span>
                     </div>
-                    <p className="text-sm text-primary mt-3 font-medium">
-                      DOI: {pub.doi}
-                    </p>
                     {pub.abstract && (
-                      <div className="mt-4">
-                        <h4 className="text-sm font-medium mb-2">Abstract:</h4>
+                      <div className="mb-4">
                         <p className="text-sm text-muted-foreground leading-relaxed text-justify line-clamp-3">
                           {pub.abstract}
                         </p>
                       </div>
                     )}
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      {pub.doi && (
+                        <>
+                          <PublicationDialog
+                            doi={pub.doi}
+                            title={pub.title}
+                            abstract={pub.abstract}
+                            authors={pub.authors}
+                            conference={pub.conference}
+                            publisher={pub.publisher}
+                            date={pub.date}
+                          >
+                            <Button variant="outline" size="sm">
+                              Additional Details
+                            </Button>
+                          </PublicationDialog>
+                          <Button variant="default" size="sm" asChild>
+                            <Link
+                              href={`https://doi.org/${pub.doi}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1"
+                            >
+                              <ExternalLink className="w-4 h-4" />
+                              Read the Paper
+                            </Link>
+                          </Button>
+                        </>
+                      )}
+                    </div>
                   </CardContent>
                 </Card>
               ))}
@@ -265,7 +618,6 @@ export default function PublicationsPage() {
                     </div>
                     {pub.abstract && (
                       <div className="mt-4">
-                        <h4 className="text-sm font-medium mb-2">Abstract:</h4>
                         <p className="text-sm text-muted-foreground leading-relaxed text-justify line-clamp-3">
                           {pub.abstract}
                         </p>
@@ -278,6 +630,8 @@ export default function PublicationsPage() {
           </section>
         </div>
       </main>
+
+      {/* Footer */}
       <Footer />
     </>
   );

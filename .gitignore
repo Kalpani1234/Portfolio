@@ -39,7 +39,3 @@ next-env.d.ts
 .idea
 .cursor
 .vscode
-
-# dev files
-.mcp.json
-.cursorrules
