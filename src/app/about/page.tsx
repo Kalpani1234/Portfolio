@@ -116,7 +116,9 @@ export default function About() {
         <section className="container mx-auto px-4 pt-24 pb-16 md:pt-32">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold mb-8 flex items-center gap-3">
-              <User className="w-8 h-8 text-primary" />
+              <div className="p-2 rounded-lg bg-primary/10">
+                <User className="w-6 h-6 text-primary" />
+              </div>
               {biography.title}
             </h2>
             <div className="space-y-4">
@@ -137,7 +139,9 @@ export default function About() {
           <div className="container mx-auto px-4 py-16">
             <div className="max-w-5xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold mb-8 flex items-center gap-3">
-                <BookOpen className="w-8 h-8 text-primary" />
+                <div className="p-2 rounded-lg bg-primary/10">
+                  <BookOpen className="w-6 h-6 text-primary" />
+                </div>
                 Research Interests
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -169,7 +173,9 @@ export default function About() {
         <section className="container mx-auto px-4 py-16">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-3">
-              <GraduationCap className="w-8 h-8 text-primary" />
+              <div className="p-2 rounded-lg bg-primary/10">
+                <GraduationCap className="w-6 h-6 text-primary" />
+              </div>
               Education
             </h2>
             <div className="relative">
@@ -223,7 +229,9 @@ export default function About() {
           <div className="container mx-auto px-4 py-16">
             <div className="max-w-5xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-3">
-                <Briefcase className="w-8 h-8 text-primary" />
+                <div className="p-2 rounded-lg bg-primary/10">
+                  <Briefcase className="w-6 h-6 text-primary" />
+                </div>
                 Professional Experience
               </h2>
               <div className="relative">
