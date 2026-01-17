@@ -16,8 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Portfolio',
-  description: 'Personal portfolio website',
+  title: 'Nethma Kalpani - Personal Portfolio',
+  description:
+    'Portfolio of Nethma Kalpani, a passionate computer science enthusiast and demonstrator committed to academic growth and research.',
 };
 
 export default function RootLayout({
