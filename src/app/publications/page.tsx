@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, ReactNode } from 'react';
+import { useTheme } from 'next-themes';
 import {
   Card,
   CardContent,
@@ -13,6 +14,7 @@ import {
   DialogTrigger,
   Button,
   Badge,
+  Particles,
 } from '@/components/ui';
 import {
   BookOpen,
@@ -101,7 +103,7 @@ function PublicationDialog({
   conference?: string;
   publisher?: string;
   date?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   const [data, setData] = useState<OpenAlexData | null>(null);
   const [loading, setLoading] = useState(false);
@@ -410,10 +412,26 @@ const abstractConferences = [
 ];
 
 export default function PublicationsPage() {
+  const { theme } = useTheme();
+  const [color, setColor] = useState('#ffffff');
+
+  useEffect(() => {
+    const newColor = theme === 'dark' ? '#fff' : '#000000';
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setColor(newColor);
+  }, [theme]);
+
   return (
     <>
-      <main className="min-h-screen bg-background pt-24 pb-16 md:pt-32">
-        <div className="container mx-auto px-4 max-w-6xl">
+      <main className="relative min-h-screen bg-background overflow-hidden pt-24 md:pt-32">
+        <Particles
+          className="absolute inset-0"
+          quantity={100}
+          ease={80}
+          color={color}
+          refresh
+        />
+        <div className="relative z-10 container mx-auto px-4 max-w-6xl">
           {/* Journal Publications Section */}
           <section className="mb-16">
             <div className="flex items-center gap-3 mb-6">
@@ -628,11 +646,11 @@ export default function PublicationsPage() {
               ))}
             </div>
           </section>
+
+          {/* Footer */}
+          <Footer />
         </div>
       </main>
-
-      {/* Footer */}
-      <Footer />
     </>
   );
 }

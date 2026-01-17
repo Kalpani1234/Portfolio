@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import { useTheme } from 'next-themes';
 import {
   Card,
   CardHeader,
@@ -7,6 +9,7 @@ import {
   CardContent,
   Badge,
   Footer,
+  Particles,
 } from '@/components/ui';
 import {
   GraduationCap,
@@ -109,137 +112,98 @@ const experience = [
 ];
 
 export default function About() {
+  const { theme } = useTheme();
+  const [color, setColor] = useState('#ffffff');
+
+  useEffect(() => {
+    const newColor = theme === 'dark' ? '#fff' : '#000000';
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setColor(newColor);
+  }, [theme]);
+
   return (
     <>
-      <main className="min-h-screen bg-background">
-        {/* Biography */}
-        <section className="container mx-auto px-4 pt-24 pb-16 md:pt-32">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-primary/10">
-                <User className="w-6 h-6 text-primary" />
-              </div>
-              {biography.title}
-            </h2>
-            <div className="space-y-4">
-              {biography.content.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className="text-lg text-muted-foreground leading-relaxed text-justify"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Research Interests */}
-        <section className="w-full bg-muted/20">
-          <div className="container mx-auto px-4 py-16">
+      <main className="relative min-h-screen bg-background overflow-hidden">
+        <Particles
+          className="absolute inset-0"
+          quantity={100}
+          ease={80}
+          color={color}
+          refresh
+        />
+        <div className="relative z-10">
+          {/* Biography */}
+          <section className="container mx-auto px-4 pt-24 md:pt-32">
             <div className="max-w-5xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold mb-8 flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-primary/10">
-                  <BookOpen className="w-6 h-6 text-primary" />
+                  <User className="w-6 h-6 text-primary" />
                 </div>
-                Research Interests
+                {biography.title}
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {researchInterests.map((interest, index) => {
-                  return (
-                    <Card
-                      key={index}
-                      className="hover:shadow-lg transition-all hover:-translate-y-1"
-                    >
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                          {interest.title}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-muted-foreground">
-                          {interest.description}
-                        </p>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Education Timeline */}
-        <section className="container mx-auto px-4 py-16">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-primary/10">
-                <GraduationCap className="w-6 h-6 text-primary" />
-              </div>
-              Education
-            </h2>
-            <div className="relative">
-              {/* Timeline line */}
-              <div className="absolute left-0 md:left-8 top-0 bottom-0 w-0.5 bg-border"></div>
-
-              <div className="space-y-12">
-                {education.map((edu, index) => (
-                  <div key={index} className="relative pl-8 md:pl-20">
-                    {/* Timeline dot */}
-                    <div className="absolute left-0 md:left-8 top-2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background"></div>
-
-                    <Card className="hover:shadow-lg transition-shadow">
-                      <CardHeader>
-                        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
-                          <CardTitle className="text-xl">{edu.title}</CardTitle>
-                          <Badge variant="outline" className="w-fit">
-                            <Calendar className="w-3 h-3 mr-1" />
-                            {edu.period}
-                          </Badge>
-                        </div>
-                        <div className="space-y-1">
-                          <p className="text-lg font-semibold text-primary">
-                            {edu.institution}
-                          </p>
-                          <p className="text-sm text-muted-foreground flex items-center gap-1">
-                            <MapPin className="w-3 h-3" />
-                            {edu.location}
-                          </p>
-                        </div>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-2">
-                          <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                            {edu.achievements.map((achievement, i) => (
-                              <li key={i}>{achievement}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
+              <div className="space-y-4">
+                {biography.content.map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className="text-lg text-muted-foreground leading-relaxed text-justify"
+                  >
+                    {paragraph}
+                  </p>
                 ))}
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Experience Timeline */}
-        <section className="w-full bg-muted/20">
-          <div className="container mx-auto px-4 py-16">
+          {/* Research Interests */}
+          <section className="w-full">
+            <div className="container mx-auto px-4 py-16 pb-0">
+              <div className="max-w-5xl mx-auto">
+                <h2 className="text-3xl md:text-4xl font-bold mb-8 flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-primary/10">
+                    <BookOpen className="w-6 h-6 text-primary" />
+                  </div>
+                  Research Interests
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {researchInterests.map((interest, index) => {
+                    return (
+                      <Card
+                        key={index}
+                        className="hover:shadow-lg transition-all hover:-translate-y-1"
+                      >
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-2">
+                            {interest.title}
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-muted-foreground">
+                            {interest.description}
+                          </p>
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Education Timeline */}
+          <section className="container mx-auto px-4 py-16 pb-0">
             <div className="max-w-5xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-primary/10">
-                  <Briefcase className="w-6 h-6 text-primary" />
+                  <GraduationCap className="w-6 h-6 text-primary" />
                 </div>
-                Professional Experience
+                Education
               </h2>
               <div className="relative">
                 {/* Timeline line */}
                 <div className="absolute left-0 md:left-8 top-0 bottom-0 w-0.5 bg-border"></div>
 
                 <div className="space-y-12">
-                  {experience.map((exp, index) => (
+                  {education.map((edu, index) => (
                     <div key={index} className="relative pl-8 md:pl-20">
                       {/* Timeline dot */}
                       <div className="absolute left-0 md:left-8 top-2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background"></div>
@@ -248,30 +212,28 @@ export default function About() {
                         <CardHeader>
                           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
                             <CardTitle className="text-xl">
-                              {exp.title}
+                              {edu.title}
                             </CardTitle>
-                            <div className="flex gap-2">
-                              <Badge variant="outline">
-                                <Calendar className="w-3 h-3 mr-1" />
-                                {exp.period}
-                              </Badge>
-                            </div>
+                            <Badge variant="outline" className="w-fit">
+                              <Calendar className="w-3 h-3 mr-1" />
+                              {edu.period}
+                            </Badge>
                           </div>
                           <div className="space-y-1">
                             <p className="text-lg font-semibold text-primary">
-                              {exp.organization}
+                              {edu.institution}
                             </p>
                             <p className="text-sm text-muted-foreground flex items-center gap-1">
                               <MapPin className="w-3 h-3" />
-                              {exp.location}
+                              {edu.location}
                             </p>
                           </div>
                         </CardHeader>
                         <CardContent>
                           <div className="space-y-2">
                             <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                              {exp.responsibilities.map((responsibility, i) => (
-                                <li key={i}>{responsibility}</li>
+                              {edu.achievements.map((achievement, i) => (
+                                <li key={i}>{achievement}</li>
                               ))}
                             </ul>
                           </div>
@@ -282,11 +244,74 @@ export default function About() {
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Footer */}
-        <Footer />
+          {/* Experience Timeline */}
+          <section className="w-full">
+            <div className="container mx-auto px-4 pt-16">
+              <div className="max-w-5xl mx-auto">
+                <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-primary/10">
+                    <Briefcase className="w-6 h-6 text-primary" />
+                  </div>
+                  Professional Experience
+                </h2>
+                <div className="relative">
+                  {/* Timeline line */}
+                  <div className="absolute left-0 md:left-8 top-0 bottom-0 w-0.5 bg-border"></div>
+
+                  <div className="space-y-12">
+                    {experience.map((exp, index) => (
+                      <div key={index} className="relative pl-8 md:pl-20">
+                        {/* Timeline dot */}
+                        <div className="absolute left-0 md:left-8 top-2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background"></div>
+
+                        <Card className="hover:shadow-lg transition-shadow">
+                          <CardHeader>
+                            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
+                              <CardTitle className="text-xl">
+                                {exp.title}
+                              </CardTitle>
+                              <div className="flex gap-2">
+                                <Badge variant="outline">
+                                  <Calendar className="w-3 h-3 mr-1" />
+                                  {exp.period}
+                                </Badge>
+                              </div>
+                            </div>
+                            <div className="space-y-1">
+                              <p className="text-lg font-semibold text-primary">
+                                {exp.organization}
+                              </p>
+                              <p className="text-sm text-muted-foreground flex items-center gap-1">
+                                <MapPin className="w-3 h-3" />
+                                {exp.location}
+                              </p>
+                            </div>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-2">
+                              <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                                {exp.responsibilities.map(
+                                  (responsibility, i) => (
+                                    <li key={i}>{responsibility}</li>
+                                  )
+                                )}
+                              </ul>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Footer */}
+          <Footer />
+        </div>
       </main>
     </>
   );

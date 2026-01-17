@@ -1,6 +1,8 @@
 'use client';
 
-import { Button, Footer } from '@/components/ui';
+import { useEffect, useState } from 'react';
+import { useTheme } from 'next-themes';
+import { Button, Footer, Particles } from '@/components/ui';
 import { Mail, FileText } from 'lucide-react';
 import {
   FaGithub,
@@ -13,6 +15,15 @@ import Link from 'next/link';
 import { FaOrcid } from 'react-icons/fa';
 
 export default function Home() {
+  const { theme } = useTheme();
+  const [color, setColor] = useState('#ffffff');
+
+  useEffect(() => {
+    const newColor = theme === 'dark' ? '#fff' : '#000';
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setColor(newColor);
+  }, [theme]);
+
   const handleDownload = () => {
     const link = document.createElement('a');
     link.href = '/CV.pdf';
@@ -24,8 +35,15 @@ export default function Home() {
     <>
       {/* Hero Section */}
       <main className="min-h-screen flex flex-col bg-background">
-        <section className="container mx-auto px-4 pt-28 flex-1 flex flex-col justify-center">
-          <div className="flex flex-col items-center gap-12 max-w-4xl mx-auto">
+        <section className="relative container mx-auto px-4 pt-28 flex-1 flex flex-col justify-center overflow-hidden">
+          <Particles
+            className="absolute inset-0"
+            quantity={100}
+            ease={80}
+            color={color}
+            refresh
+          />
+          <div className="relative z-10 flex flex-col items-center gap-12 max-w-4xl mx-auto">
             <div className="shrink-0">
               <div className="relative w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden border-4 border-primary/20 shadow-2xl">
                 <Image
