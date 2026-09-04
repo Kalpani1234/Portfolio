@@ -392,6 +392,16 @@ const abstractConferences = [
   {
     id: 1,
     title:
+      'Usage Patterns and Perceived Academic Impact of ChatGPT: A Survey-Based Study of Undergraduate Students in Sri Lankan Universities',
+    abstract:
+      'The rapid integration of AI tools such as ChatGPT into higher education has led to a surge in academic interest worldwide. Despite growing international research on ChatGPT in higher education, limited published evidence is available regarding its academic impact within Sri Lankan university contexts. Therefore, this study examines undergraduate students’ usage patterns and self-reported perceptions of ChatGPT use and associated learning efficiency, effectiveness, and academic stress, focusing on technology- oriented and non-technology-oriented degree programs. For this study, data were collected through a 20-item Google Form questionnaire administered to 100 undergraduate students. Their participation was voluntary, and to protect ethical concerns, data were collected anonymously. Descriptive statistical analysis was used to interpret the responses obtained. The findings of this study show that 84.92% of the participants actively use ChatGPT for understanding complex concepts, completing assignments, coding assistance, and preparing for exams. Compared to non-technologically oriented programs (79.43%), higher usage was observed among students in technology-oriented programs (88.76%). In terms of perceived learning effects, 77.68% of the students completed tasks faster. Also, 71.35% of them improved their conceptual understanding, and 69.84% of them reported reduced learning stress. Additionally, 73.21% of technology-oriented students and 64.18% of non-technology-oriented students reported an increase in learning efficiency. However, 17.92% expressed concerns about over-reliance and learning discontinuity. Overall, these findings suggest that ChatGPT is perceived by students as a supportive tool that enhances learning efficiency and academic productivity within Sri Lankan higher education contexts. Accordingly, this study highlights the importance of responsible and guided AI integration to ensure sustainable and ethical learning practices.',
+    authors: ['Nethma Kalpani'],
+    conference: '3rd Insight International Research Conference 2026 | Insight Institute of Management and Technology',
+    date: '2026',
+  },
+  {
+    id: 2,
+    title:
       'Uncovering Hidden Attack Pathways: Graph-Based Intrusion Detection with Dynamic Behavioral Context in Network Environments',
     abstract:
       'Modern intrusion detection systems (IDS) are increasingly challenged by the complexity of contemporary cyberattacks, which often unfold in multiple stages and leverage relationships between various network entities. Traditional IDS approaches, which rely on flat, tabular data representations, struggle to capture the behavioural context and temporal sequences vital for detecting such sophisticated threats. This limitation persists even when using rich public datasets like CSE-CIC-IDS2018, CIC-IDS2017, and CIC-DDoS2019, as existing tools typically convert these datasets into basic graph structures without modelling the nuanced interactions or attack progressions that occur over time. To address this critical gap, our research introduces a behaviour-aware graph modelling framework for intrusion detection, utilising Neo4j to transform IDS data into semantically enriched property graphs. Our methodology captures not only static connections between entities such as IP addresses, ports, and protocols, but also behavioural features within graph relationships. By developing custom Cypher  queries and behaviour-driven graph traversal techniques, the system enables the identification of complex, multi-stage attack patterns that are often missed by conventional detection methods. An interactive web interface further enhances analyst engagement, supporting intuitive visualisation and exploration of attack  pathways. This approach significantly advances the state of intrusion detection by improving both detection accuracy and interpretability, while offering a modular and extensible schema that can be adapted to additional datasets and real-time monitoring. Ultimately, our work bridges the gap between raw network logs and actionable behavioural analysis, providing a scalable and explainable solution that empowers analysts to understand, trace, and respond to advanced cyber threats as they evolve.',
@@ -400,7 +410,7 @@ const abstractConferences = [
     date: '2025',
   },
   {
-    id: 2,
+    id: 3,
     title:
       'AI-Powered Intrusion Detection for Industry 4.0: A Comprehensive Systematic Review of Methods, Challenges, and Future Directions',
     abstract:

@@ -60,7 +60,7 @@ export default function Home() {
                 Nethma Kalpani
               </h1>
               <p className="text-xl md:text-2xl text-muted-foreground mb-4 font-medium">
-                Demonstrator
+                Lecturer
               </p>
               <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
                 A passionate computer science enthusiast with a strong

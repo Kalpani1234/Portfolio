@@ -25,7 +25,7 @@ const biography = {
   title: 'About Me',
   content: [
     `I am a passionate computer science enthusiast with a strong commitment to continuous academic growth and research. With a keen interest in machine learning, deep learning and software engineering, I actively seek opportunities to expand my skills while strengthening my existing knowledge. I bring strong problem solving abilities and a logical, systematic approach to complex challenges. My main goal is to contribute meaningfully to academic and research initiatives, support effective student learning, and help deliver high quality results that align with the advancement of knowledge in modern technologies.`,
-    'I am a passionate researcher and educator in the field of Computer Science, currently serving as a Demonstrator at SLTC Research University. My journey in academia has been driven by a deep fascination with how artificial intelligence can be leveraged to solve complex real-world problems while maintaining ethical standards and human-centered design principles.',
+    'I am a passionate researcher and educator in the field of Computer Science, currently serving as a Junior Consultant at SLTC Research University. My journey in academia has been driven by a deep fascination with how artificial intelligence can be leveraged to solve complex real-world problems while maintaining ethical standards and human-centered design principles.',
     'Beyond research, I am deeply committed to mentoring students and fostering the next generation of computer scientists. I strive to create an inclusive learning environment where diverse perspectives are valued and every student can reach their full potential.',
   ],
 };
@@ -78,10 +78,30 @@ const education = [
 
 const experience = [
   {
+    title: 'Junior Consultant',
+    organization: 'SLTC Research University',
+    location: 'Padukka, Sri Lanka',
+    period: '2026 May - Present',
+    responsibilities: [
+      'Conduct theory sessions and academic activities.',
+      'Contribute to enhancing students understanding of cybersecurity concepts, security practices, and real-world applications.',
+    ],
+  },
+  {
+    title: 'Temporary Instructor',
+    organization: 'Institute of Technology, University of Moratuwa',
+    location: 'Diyagama, Sri Lanka',
+    period: '2026 Mar - 2026 May',
+    responsibilities: [
+      'Conduct tutorials and laboratory sessions for undergraduate students and occasionally assist with lectures.',
+      'Support students in applying theoretical knowledge in practicals, while strengthening teaching, and communication skills.',
+    ],
+  },
+  {
     title: 'Demonstrator',
     organization: 'SLTC Research University',
     location: 'Padukka, Sri Lanka',
-    period: '2025 - Present',
+    period: '2025 Aug - 2026 May',
     responsibilities: [
       'Conduct laboratory practicals and tutorial sessions.',
       'Guide students in applying theoretical knowledge to practical exercises.',
@@ -91,7 +111,7 @@ const experience = [
     title: 'Software Engineer Intern',
     organization: 'WIDYA Lanka Pvt Ltd.',
     location: 'Sydney, Australia',
-    period: '2025 - 2025',
+    period: '2025 Mar - 2025 July',
     responsibilities: [
       'Contributed to software development and research-oriented projects.',
       'Collaborated with an interdisciplinary team of developers.',
@@ -101,7 +121,7 @@ const experience = [
     title: 'Volunteer ICT Teacher',
     organization: 'Thalawa National School',
     location: 'Hambanthota, Sri Lanka',
-    period: '2020 - 2021',
+    period: '2020 July - 2021 Feb',
     responsibilities: [
       'Assisted in teaching ICT to Grade 10 and 11 students.',
       'Delivered engaging and comprehensive lessons.',
