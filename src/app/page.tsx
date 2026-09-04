@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { Button, Footer, Particles } from '@/components/ui';
-import { Mail, FileText } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import {
   FaGithub,
   FaGoogleScholar,
@@ -23,13 +23,6 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setColor(newColor);
   }, [theme]);
-
-  const handleDownload = () => {
-    const link = document.createElement('a');
-    link.href = '/CV.pdf';
-    link.download = 'CV.pdf';
-    link.click();
-  };
 
   return (
     <>
@@ -73,15 +66,6 @@ export default function Home() {
                     Get in Touch
                   </Button>
                 </Link>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="gap-2 cursor-pointer"
-                  onClick={handleDownload}
-                >
-                  <FileText className="w-4 h-4" />
-                  Download CV
-                </Button>
               </div>
             </div>
           </div>
